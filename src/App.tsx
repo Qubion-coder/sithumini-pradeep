@@ -34,7 +34,7 @@ const INVITATION = {
   }
 } as const;
 
-const backgroundMusic = "/Die%20with%20a%20smile%20%5BBridgerton%20Version%5D%20%20NEW%20RELEASE.mp3";
+const backgroundMusic = "/Ed%20Sheeran%20-%20Perfect%20(1).mp3";
 const googleScriptUrl =
   "https://script.google.com/macros/s/AKfycby0MIr0BBQnwPVhIqLk-nOvRaJ71vY8MABRm3wLiE5vnlcD6QpbGasYHEWDpSsLZqRM/exec";
 
