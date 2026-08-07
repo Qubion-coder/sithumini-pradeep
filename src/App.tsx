@@ -1,33 +1,37 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, MapPin, Calendar, Clock, ChevronDown } from "lucide-react";
+import { Sparkles, MapPin, Calendar, Clock, ChevronDown, Phone } from "lucide-react";
 
 const INVITATION = {
   couple: {
-    bride: "Senuri",
-    groom: "Kushan",
-    brideFull: "Senuri Jayasekara",
-    groomFull: "Kushan Palliyaguru",
+    bride: "Maneesha",
+    groom: "Chamith",
+    brideFull: "Maneesha",
+    groomFull: "Chamith",
   },
   date: {
-    displayNumeric: "07 . 12 . 2026",
-    displayLong: "Monday, 7th December 2026",
-    countdownTarget: "2026-12-07T18:30:00+05:30",
+    displayNumeric: "10 . 09 . 2026",
+    displayLong: "Thursday, 10th September 2026",
+    countdownTarget: "2026-09-10T09:30:00+05:30",
   },
   time: {
-    start: "6.30 PM",
-    rings: "",
+    start: "9.30 AM",
+    poruwa: "10.00 AM",
     register: "",
-    end: "",
+    end: "4.00 PM",
   },
   venue: {
-    name: "Crystal Altrium",
-    city: "Paradise Inn Bolgoda",
-    mapQuery: "Paradise Inn Bolgoda",
-    googleMapsLink: "https://maps.app.goo.gl/hgnCv6atgVkbM2pF7",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS9PQvcELCBX_DOEIJdOG1fwy9GHTMN1649wV0X86_s4byyifc33g0ExPx&s=10",
+    name: "The Grand Amalya",
+    city: "Homagama",
+    mapQuery: "The Grand Amalya Homagama",
+    googleMapsLink: "https://maps.app.goo.gl/rDJvcdYpYkZ7QGmt8",
+    image: "https://z-p3-scontent.fcmb9-1.fna.fbcdn.net/v/t39.30808-6/471478810_122139497360367715_5021358253911397797_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=UNl5RWbbfOAQ7kNvwHRhFCQ&_nc_oc=AdrjvMPvDyqanMdQtcvfytsp0MoXDy6CiQE2YI5vdMKZerrYQTszix1CYBK8VLx-_iE&_nc_zt=23&_nc_ht=z-p3-scontent.fcmb9-1.fna&_nc_gid=arYke5YjiPZBmdXkxO0KGg&_nc_ss=7b289&oh=00_AQG-_53R-Z3mBoeWx6T169u2H6D2kUr2K4RBNI0CZ_tUVQ&oe=6A7BB9F1",
   },
-  rsvpContacts: ["Senuri", "Kushan"],
+  rsvpContacts: ["Maneesha", "Chamith"],
+  contactNumbers: {
+    bride: "0778839615",
+    groom: "0716975778"
+  }
 } as const;
 
 const backgroundMusic = "/Die%20with%20a%20smile%20%5BBridgerton%20Version%5D%20%20NEW%20RELEASE.mp3";
@@ -475,7 +479,7 @@ export default function WeddingInvitation() {
             />
 
             {!hasStarted && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center z-[120] bg-black/40 backdrop-blur-[2px]">
+              <div className="absolute inset-0 flex flex-col items-center justify-center pb-24 md:pb-16 z-[120] bg-black/40 backdrop-blur-[2px]">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -533,7 +537,7 @@ export default function WeddingInvitation() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 2, delay: 0.5 }}
-                  className="absolute inset-0 flex flex-col items-center justify-start pt-[15vh] md:pt-32 z-[105] pointer-events-none text-center px-6"
+                  className="absolute inset-0 flex flex-col items-center justify-center pb-24 md:pb-16 z-[105] pointer-events-none text-center px-6"
                 >
                   <motion.h2
                     initial={{ opacity: 0 }}
@@ -632,7 +636,7 @@ export default function WeddingInvitation() {
                       <p className="text-base md:text-lg text-slate-700 tracking-widest font-semibold">We cordially invite you</p>
                     </div>
                   )}
-                  <h1 className="text-6xl sm:text-7xl md:text-8xl text-slate-800 italic leading-none drop-shadow-[0_0_15px_rgba(255,255,255,0.9)] font-cinzel-decorative">
+                  <h1 className="text-5xl sm:text-6xl md:text-8xl text-slate-800 italic leading-none drop-shadow-[0_0_15px_rgba(255,255,255,0.9)] font-cinzel-decorative">
                     {INVITATION.couple.bride}
                   </h1>
 
@@ -642,7 +646,7 @@ export default function WeddingInvitation() {
                     <div className="h-px w-14 bg-slate-800/40" />
                   </div>
 
-                  <h1 className="mt-6 text-6xl sm:text-7xl md:text-8xl text-slate-800 italic leading-none drop-shadow-[0_0_15px_rgba(255,255,255,0.9)] font-cinzel-decorative">
+                  <h1 className="mt-6 text-5xl sm:text-6xl md:text-8xl text-slate-800 italic leading-none drop-shadow-[0_0_15px_rgba(255,255,255,0.9)] font-cinzel-decorative">
                     {INVITATION.couple.groom}
                   </h1>
                 </motion.div>
@@ -709,24 +713,26 @@ export default function WeddingInvitation() {
 
                   <div className="text-slate-800 space-y-6 max-w-3xl mx-auto leading-relaxed text-base md:text-lg">
                     <p className="text-slate-700 font-content">
-                      Daughter of Mr. & Mrs. Jayasekara
+                      Daughter of Mr. M.D. Sunil Kulasena
                     </p>
                     <h3 className="text-3xl md:text-4xl font-bold text-[#aa8372] my-2">
-                      Senuri,
+                      {INVITATION.couple.bride},
                     </h3>
 
                     <p className="text-slate-700 font-content">
-                      Son of Mr. & Mrs. Palliyaguru
+                      Son of Mr. H.V. Rathnasiri
                     </p>
-                    <h3 className="text-3xl md:text-4xl font-bold text-[#aa8372] my-2">Kushan</h3>
+                    <h3 className="text-3xl md:text-4xl font-bold text-[#aa8372] my-2">
+                      {INVITATION.couple.groom}
+                    </h3>
 
                     <p className="text-slate-700 max-w-2xl mx-auto pt-2 font-content text-lg">
                       Together with their families, joyfully invite you to share in their happiness as they unite in marriage.
                     </p>
 
                     <div className="py-6 my-4 border-t border-b border-[#ccbbb3]/50 space-y-3 font-semibold text-slate-900 font-content text-lg">
-                      <p>On Monday, 7th December 2026,</p>
-                      <p>At Crystal Altrium, Paradise Inn Bolgoda</p>
+                      <p>On {INVITATION.date.displayLong},</p>
+                      <p>At {INVITATION.venue.name}, {INVITATION.venue.city}</p>
                       <p></p>
                       <p className="text-xl md:text-2xl font-bold">We respectfully invite you to join us.</p>
                     </div>
@@ -805,7 +811,8 @@ export default function WeddingInvitation() {
                         <div>
                           <div className="text-[13px] tracking-wider font-bold text-[#aa8372] mb-2">Timeline</div>
                           <div className="text-base md:text-lg text-slate-900 font-bold space-y-1">
-                            <p>Start : {INVITATION.time.start}</p>
+                            <p>Poruwa Ceremony : {INVITATION.time.poruwa}</p>
+                            <p>Reception : {INVITATION.time.start} to {INVITATION.time.end}</p>
                           </div>
                         </div>
                       </div>
@@ -818,6 +825,19 @@ export default function WeddingInvitation() {
                           <div className="text-[13px] tracking-wider font-bold text-[#aa8372]">Venue</div>
                           <div className="text-base md:text-lg text-slate-900 font-bold mt-1">
                             {INVITATION.venue.name}, {INVITATION.venue.city}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-4">
+                        <div className="w-10 h-10 rounded-full border border-[#aa8372]/20 flex items-center justify-center shrink-0">
+                          <Phone className="w-4 h-4 text-[#aa8372]" />
+                        </div>
+                        <div>
+                          <div className="text-[13px] tracking-wider font-bold text-[#aa8372] mb-2">Contact</div>
+                          <div className="text-base md:text-lg text-slate-900 font-bold space-y-1">
+                            <p>{INVITATION.couple.bride} : {INVITATION.contactNumbers.bride}</p>
+                            <p>{INVITATION.couple.groom} : {INVITATION.contactNumbers.groom}</p>
                           </div>
                         </div>
                       </div>
