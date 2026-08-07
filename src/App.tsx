@@ -748,6 +748,19 @@ export default function WeddingInvitation() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
+                  className="w-full max-w-sm mx-auto mb-16 px-4"
+                >
+                  <img
+                    src="/ChatGPT%20Image%20Aug%207,%202026,%2008_52_42%20PM.png"
+                    alt="Bride and Groom"
+                    className="w-full h-auto object-contain drop-shadow-[0_10px_20px_rgba(170,131,114,0.3)]"
+                  />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
                   className="mb-8"
                 >
                   <h2 className="text-3xl md:text-4xl text-slate-900 tracking-widest font-bold font-topic">
