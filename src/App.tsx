@@ -633,7 +633,10 @@ export default function WeddingInvitation() {
                   {guestName && (
                     <div className="mb-8 flex flex-col items-center">
                       <p className="text-3xl md:text-4xl text-[#aa8372] font-bold mb-2" style={{ fontFamily: "'Great Vibes', 'Noto Sans Sinhala', cursive" }}>{guestPrefix} {guestName}</p>
-                      <p className="text-base md:text-lg text-slate-700 tracking-widest font-semibold">We cordially invite you</p>
+                      <p className="text-base md:text-lg text-slate-700 tracking-widest font-semibold">
+                        We cordially invite you<br/>
+                        <span className="text-[0.9em] mt-1 block" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", textTransform: 'none' }}>ආදරයෙන් ආරාධනා කරමු</span>
+                      </p>
                     </div>
                   )}
                   <h1 className="text-5xl sm:text-6xl md:text-8xl text-slate-800 italic leading-none drop-shadow-[0_0_15px_rgba(255,255,255,0.9)] font-cinzel-decorative">
@@ -662,7 +665,8 @@ export default function WeddingInvitation() {
                   </p>
 
                   <p className="text-slate-700 text-base md:text-lg tracking-normal font-medium leading-loose max-w-2xl mx-auto">
-                    We would love to share this unforgettable moment of our lives with you!
+                    We would love to share this unforgettable moment of our lives with you!<br/>
+                    <span className="text-[0.9em] mt-2 block" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>අපගේ ජීවිතයේ මෙම සුන්දර මොහොත ඔබත් සමඟ බෙදා ගැනීමට අපි ඉතා කැමැත්තෙමු!</span>
                   </p>
 
                   <a
@@ -713,33 +717,40 @@ export default function WeddingInvitation() {
 
                   <div className="text-slate-800 space-y-6 max-w-3xl mx-auto leading-relaxed text-base md:text-lg">
                     <p className="text-slate-700 font-content">
-                      Daughter of Mr. M.D. Sunil Kulasena
+                      Daughter of Mr. M.D. Sunil Kulasena<br />
+                      <span className="text-[0.9em]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>එම්.ඩී. සුනිල් කුලසේන මහතාගේ දියණිය වූ,</span>
                     </p>
                     <h3 className="text-3xl md:text-4xl font-bold text-[#aa8372] my-2">
                       {INVITATION.couple.bride},
                     </h3>
 
                     <p className="text-slate-700 font-content">
-                      Son of Mr. H.V. Rathnasiri
+                      Son of Mr. H.V. Rathnasiri<br />
+                      <span className="text-[0.9em]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>එච්.වී. රත්නසිරි මහතාගේ පුත්‍රයා වූ,</span>
                     </p>
                     <h3 className="text-3xl md:text-4xl font-bold text-[#aa8372] my-2">
                       {INVITATION.couple.groom}
                     </h3>
 
                     <p className="text-slate-700 max-w-2xl mx-auto pt-2 font-content text-lg">
-                      Together with their families, joyfully invite you to share in their happiness as they unite in marriage.
+                      Together with their families, joyfully invite you to share in their happiness as they unite in marriage.<br />
+                      <span className="text-[0.9em] mt-2 block" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>අපගේ විවාහ මංගල්‍යය වෙනුවෙන් පවත්වන උත්සවයට සහභාගී වන ලෙස ඔබ සැමට ආදරයෙන් ආරාධනා කරමු.</span>
                     </p>
 
                     <div className="py-6 my-4 border-t border-b border-[#ccbbb3]/50 space-y-3 font-semibold text-slate-900 font-content text-lg">
                       <p>On {INVITATION.date.displayLong},</p>
                       <p>At {INVITATION.venue.name}, {INVITATION.venue.city}</p>
                       <p></p>
-                      <p className="text-xl md:text-2xl font-bold">We respectfully invite you to join us.</p>
+                      <p className="text-xl md:text-2xl font-bold">
+                        We respectfully invite you to join us.<br />
+                        <span className="text-[0.8em] block mt-2" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>මෙම අවස්ථාවට සහභාගී වන මෙන් ගෞරවයෙන් ආරාධනා කරමු.</span>
+                      </p>
                     </div>
 
 
                     <p className="text-slate-900 font-bold text-xl md:text-2xl mt-6 font-content">
-                      Your presence is a great blessing to us!
+                      Your presence is a great blessing to us!<br />
+                      <span className="text-[0.8em] block mt-2" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>ඔබගේ පැමිණීම අපට මහත් ආශිර්වාදයකි!</span>
                     </p>
                   </div>
                 </motion.div>
@@ -764,7 +775,8 @@ export default function WeddingInvitation() {
                   className="mb-8"
                 >
                   <h2 className="text-3xl md:text-4xl text-slate-900 tracking-widest font-bold font-topic">
-                    Our Wedding
+                    Our Wedding<br/>
+                    <span className="text-[0.6em] block mt-2" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>අපගේ විවාහ මංගල්‍යය</span>
                   </h2>
                 </motion.div>
 
@@ -809,7 +821,7 @@ export default function WeddingInvitation() {
                         </div>
                         <div>
                           <div className="text-[13px] tracking-wider font-bold text-[#aa8372]">
-                            Date
+                            Date / <span style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>දිනය</span>
                           </div>
                           <div className="text-base md:text-lg text-slate-900 font-bold mt-1">
                             {INVITATION.date.displayLong}
@@ -822,10 +834,10 @@ export default function WeddingInvitation() {
                           <Clock className="w-4 h-4 text-[#aa8372]" />
                         </div>
                         <div>
-                          <div className="text-[13px] tracking-wider font-bold text-[#aa8372] mb-2">Timeline</div>
+                          <div className="text-[13px] tracking-wider font-bold text-[#aa8372] mb-2">Timeline / <span style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>වේලාව</span></div>
                           <div className="text-base md:text-lg text-slate-900 font-bold space-y-1">
-                            <p>Poruwa Ceremony : {INVITATION.time.poruwa}</p>
-                            <p>Reception : {INVITATION.time.start} to {INVITATION.time.end}</p>
+                            <p>Poruwa Ceremony (<span style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontSize: "0.8em" }}>පෝරුව චාරිත්‍ර</span>) : {INVITATION.time.poruwa}</p>
+                            <p>Reception (<span style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontSize: "0.8em" }}>උත්සව සභාව</span>) : {INVITATION.time.start} to {INVITATION.time.end}</p>
                           </div>
                         </div>
                       </div>
@@ -835,7 +847,7 @@ export default function WeddingInvitation() {
                           <MapPin className="w-4 h-4 text-[#aa8372]" />
                         </div>
                         <div>
-                          <div className="text-[13px] tracking-wider font-bold text-[#aa8372]">Venue</div>
+                          <div className="text-[13px] tracking-wider font-bold text-[#aa8372]">Venue / <span style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>ස්ථානය</span></div>
                           <div className="text-base md:text-lg text-slate-900 font-bold mt-1">
                             {INVITATION.venue.name}, {INVITATION.venue.city}
                           </div>
@@ -847,7 +859,7 @@ export default function WeddingInvitation() {
                           <Phone className="w-4 h-4 text-[#aa8372]" />
                         </div>
                         <div>
-                          <div className="text-[13px] tracking-wider font-bold text-[#aa8372] mb-2">Contact</div>
+                          <div className="text-[13px] tracking-wider font-bold text-[#aa8372] mb-2">Contact / <span style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>විමසීම්</span></div>
                           <div className="text-base md:text-lg text-slate-900 font-bold space-y-1">
                             <p>{INVITATION.couple.bride} : {INVITATION.contactNumbers.bride}</p>
                             <p>{INVITATION.couple.groom} : {INVITATION.contactNumbers.groom}</p>
@@ -1035,8 +1047,14 @@ export default function WeddingInvitation() {
                   className="bg-white p-8 md:p-12 shadow-[0_30px_70px_-15px_rgba(140,36,76,0.1)] border border-[#ccbbb3]/30 text-center relative"
                 >
                   <div className="absolute inset-2 border-[0.5px] border-[#aa8372]/30 pointer-events-none" />
-                  <h2 className="text-4xl md:text-5xl text-[#aa8372] italic mb-2 relative z-10">RSVP</h2>
-                  <p className="text-slate-600 mb-8 tracking-widest text-sm uppercase font-bold relative z-10">Please respond to let us know if you can make it</p>
+                  <h2 className="text-4xl md:text-5xl text-[#aa8372] italic mb-2 relative z-10">
+                    RSVP<br/>
+                    <span className="text-[0.5em] block mt-2" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>පැමිණීම දැනුම්දීම</span>
+                  </h2>
+                  <p className="text-slate-600 mb-8 tracking-widest text-sm uppercase font-bold relative z-10">
+                    Please respond to let us know if you can make it<br/>
+                    <span className="text-[0.9em] block mt-2" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", textTransform: 'none' }}>කරුණාකර ඔබගේ පැමිණීම අපට දැනුම්දෙන්න</span>
+                  </p>
 
                   <form onSubmit={handleRsvpSubmit} className="space-y-6 text-left relative z-10">
                     <div className="space-y-2">
@@ -1107,8 +1125,14 @@ export default function WeddingInvitation() {
                   className="bg-[#fbf9f8] p-8 md:p-12 shadow-[0_30px_70px_-15px_rgba(140,36,76,0.1)] border border-[#ccbbb3]/30 text-center relative"
                 >
                   <div className="absolute inset-2 border-[0.5px] border-[#aa8372]/30 pointer-events-none" />
-                  <h2 className="text-4xl md:text-5xl text-[#aa8372] italic mb-2 relative z-10">Leave a Wish</h2>
-                  <p className="text-slate-600 mb-8 tracking-widest text-sm uppercase font-bold relative z-10">Share your blessings with the couple</p>
+                  <h2 className="text-4xl md:text-5xl text-[#aa8372] italic mb-2 relative z-10">
+                    Leave a Wish<br/>
+                    <span className="text-[0.5em] block mt-2" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>ඔබගේ සුභ පැතුම්</span>
+                  </h2>
+                  <p className="text-slate-600 mb-8 tracking-widest text-sm uppercase font-bold relative z-10">
+                    Share your blessings with the couple<br/>
+                    <span className="text-[0.9em] block mt-2" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", textTransform: 'none' }}>නව යුවලට ඔබගේ සුභ පැතුම් එක් කරන්න</span>
+                  </p>
 
                   <form onSubmit={handleWishesSubmit} className="space-y-6 text-left relative z-10">
                     <div className="space-y-2">
