@@ -2,14 +2,14 @@
  * Google Apps Script Web App for Wedding RSVP + Wishes
  *
  * Spreadsheet:
- * https://docs.google.com/spreadsheets/d/1DWeuLq0XoCdg0PFXg_uoCuHjW_WVnyam6z0V-zTWn9g/edit
+ * https://docs.google.com/spreadsheets/d/1TU58gzFwM780CmnCAuz-GT0vs3loLpFlNvJ7Lh3JTp0/edit
  *
- * Required sheets:
+ * Required sheets (will be auto-created if they don't exist):
  * - rsvp
  * - wish
  */
 
-const SPREADSHEET_ID = "1s7CtSYuu0PeysjHKpaA7d8LQVb_d7xe87XkUu_KQ9lY";
+const SPREADSHEET_ID = "1TU58gzFwM780CmnCAuz-GT0vs3loLpFlNvJ7Lh3JTp0";
 const RSVP_SHEET_NAME = "rsvp";
 const WISH_SHEET_NAME = "wish";
 
@@ -49,31 +49,27 @@ function handleRequest_(e) {
 
 function saveRsvp_(params) {
   const sheet = getSheet_(RSVP_SHEET_NAME);
-
+  
   ensureHeader_(sheet, [
-    "timestamp",
-    "name",
-    "guests",
-    "attendance",
-    "dietaryNotes",
+    "Timestamp",
+    "Name",
+    "Guests",
+    "Attending"
   ]);
 
   const name = String(params.name || "").trim();
   const guests = String(params.guests || "").trim();
-  const dietaryNotes = String(params.dietaryNotes || "").trim();
+  const attending = String(params.attending || "").trim();
 
   if (!name) {
     return { ok: false, message: "Name is required" };
   }
 
-  const attendance = guests === "0" ? "Declined" : "Attending";
-
   sheet.appendRow([
     new Date(),
     name,
-    guests || "1",
-    attendance,
-    dietaryNotes,
+    guests,
+    attending
   ]);
 
   return { ok: true, message: "RSVP saved" };
@@ -81,17 +77,17 @@ function saveRsvp_(params) {
 
 function saveWish_(params) {
   const sheet = getSheet_(WISH_SHEET_NAME);
-
-  ensureHeader_(sheet, ["timestamp", "name", "message"]);
+  
+  ensureHeader_(sheet, ["Timestamp", "Name", "Wish"]);
 
   const name = String(params.name || "").trim();
-  const message = String(params.message || "").trim();
+  const wish = String(params.wish || "").trim();
 
-  if (!name || !message) {
-    return { ok: false, message: "Name and message are required" };
+  if (!name || !wish) {
+    return { ok: false, message: "Name and wish are required" };
   }
 
-  sheet.appendRow([new Date(), name, message]);
+  sheet.appendRow([new Date(), name, wish]);
 
   return { ok: true, message: "Wish saved" };
 }
@@ -99,17 +95,23 @@ function saveWish_(params) {
 function getSheet_(sheetName) {
   const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
   let sheet = spreadsheet.getSheetByName(sheetName);
-
+  
   if (!sheet) {
+    // Automatically create the sheet if it doesn't exist
     sheet = spreadsheet.insertSheet(sheetName);
   }
-
+  
   return sheet;
 }
 
 function ensureHeader_(sheet, headers) {
+  // If the sheet is completely empty, add the headers
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(headers);
+    // Optional: make headers bold and have a light background
+    const headerRange = sheet.getRange(1, 1, 1, headers.length);
+    headerRange.setFontWeight("bold");
+    headerRange.setBackground("#f3f3f3");
   }
 }
 

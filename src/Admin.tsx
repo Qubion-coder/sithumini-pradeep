@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 export default function Admin() {
-  const [prefix, setPrefix] = useState('Mr. & Mrs.');
+  const [prefix, setPrefix] = useState('Mr.');
   const [name, setName] = useState('');
   const [generatedLink, setGeneratedLink] = useState('');
 
@@ -13,9 +13,18 @@ export default function Admin() {
     setGeneratedLink(url.toString());
   };
 
-  const handleCopy = () => {
+  const getFullMessage = () => {
+    return `ආදරණීය ${prefix} ${name} ❤️\n\nඅපේ මඟුල් ගෙදරට ඇවිත්, අපේ සතුටට එක්වෙන්න ආදරයෙන් ආරාධනා! 💍✨\n\n💌 අපේ ආරාධනා පත්රය මෙතැනින් බලන්න:\n${generatedLink}\n\n❤️ චමිත් සහ මනීෂා`;
+  };
+
+  const handleCopyLink = () => {
     navigator.clipboard.writeText(generatedLink);
     alert('Link copied to clipboard!');
+  };
+
+  const handleCopyMessage = () => {
+    navigator.clipboard.writeText(getFullMessage());
+    alert('Full message copied to clipboard!');
   };
 
   return (
@@ -31,16 +40,12 @@ export default function Admin() {
               onChange={(e) => setPrefix(e.target.value)}
               className="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-[#8c244c] focus:border-[#8c244c] outline-none"
             >
-              <option value="Mr. & Mrs.">Mr. & Mrs.</option>
               <option value="Mr.">Mr.</option>
               <option value="Mrs.">Mrs.</option>
-              <option value="Ms.">Ms.</option>
-              <option value="Miss.">Miss.</option>
-              <option value="Dr.">Dr.</option>
-              <option value="Rev.">Rev.</option>
-              <option value="Prof.">Prof.</option>
-              <option value="Hon.">Hon.</option>
-              <option value="Family of">Family of</option>
+              <option value="Miss">Miss</option>
+              <option value="Mr. & Mrs.">Mr. & Mrs.</option>
+              <option value="Family">Family</option>
+              <option value="Dear">Dear</option>
             </select>
           </div>
 
@@ -50,7 +55,7 @@ export default function Admin() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. John Doe"
+              placeholder="e.g. Sanjaya"
               className="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-[#8c244c] focus:border-[#8c244c] outline-none"
             />
           </div>
@@ -63,14 +68,31 @@ export default function Admin() {
           </button>
 
           {generatedLink && (
-            <div className="mt-6 p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
-              <p className="text-sm text-slate-600 break-all">{generatedLink}</p>
-              <button
-                onClick={handleCopy}
-                className="w-full bg-slate-800 text-white font-medium py-2 rounded-lg hover:bg-slate-900 transition-colors"
-              >
-                Copy Link
-              </button>
+            <div className="mt-6 space-y-4">
+              <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                <p className="text-sm font-semibold text-slate-700 mb-2">Generated Link:</p>
+                <p className="text-sm text-slate-600 break-all">{generatedLink}</p>
+              </div>
+              
+              <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                <p className="text-sm font-semibold text-slate-700 mb-2">Message Preview:</p>
+                <pre className="text-xs text-slate-600 whitespace-pre-wrap font-sans">{getFullMessage()}</pre>
+              </div>
+
+              <div className="flex gap-3">
+                <button
+                  onClick={handleCopyLink}
+                  className="flex-1 bg-slate-800 text-white font-medium py-2 rounded-lg hover:bg-slate-900 transition-colors text-sm"
+                >
+                  Copy Link Only
+                </button>
+                <button
+                  onClick={handleCopyMessage}
+                  className="flex-1 bg-[#8c244c] text-white font-medium py-2 rounded-lg hover:bg-[#c44576] transition-colors text-sm"
+                >
+                  Copy Full Message
+                </button>
+              </div>
             </div>
           )}
         </div>

@@ -36,7 +36,7 @@ const INVITATION = {
 
 const backgroundMusic = "/Ed%20Sheeran%20-%20Perfect%20(1).mp3";
 const googleScriptUrl =
-  "https://script.google.com/macros/s/AKfycby0MIr0BBQnwPVhIqLk-nOvRaJ71vY8MABRm3wLiE5vnlcD6QpbGasYHEWDpSsLZqRM/exec";
+  "https://script.google.com/macros/s/AKfycbxDRagV8q86UhnVkKY9FKKyJIYtxtlmZOjdrviRAf1QIQIub9e-OqZ9O9eMRdItzXRNSQ/exec";
 
 const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" ", "%20")}`;
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;
