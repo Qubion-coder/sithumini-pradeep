@@ -14,7 +14,7 @@ export default function Admin() {
   };
 
   const getFullMessage = () => {
-    return `ආදරණීය ${prefix} ${name} ❤️\n\nඅපේ මඟුල් ගෙදරට ඇවිත්, අපේ සතුටට එක්වෙන්න ආදරයෙන් ආරාධනා! 💍✨\n\n💌 අපේ ආරාධනා පත්රය මෙතැනින් බලන්න:\n${generatedLink}\n\n❤️ චමිත් සහ මනීෂා`;
+    return `ආදරණීය ${prefix} ${name} ❤️\n\nඅපේ මඟුල් ගෙදරට ඇවිත්, අපේ සතුටට එක්වෙන්න ආදරයෙන් ආරාධනා! 💍✨\n\n💌 අපේ ආරාධනා පත්‍රය මෙතැනින් බලන්න:\n${generatedLink}\n\n❤️ චමිත් සහ මනීෂා`;
   };
 
   const handleCopyLink = () => {
@@ -31,7 +31,7 @@ export default function Admin() {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 font-sans">
       <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
         <h1 className="text-2xl font-bold text-slate-800 mb-6">Link Generator</h1>
-        
+
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Prefix</label>
@@ -73,7 +73,7 @@ export default function Admin() {
                 <p className="text-sm font-semibold text-slate-700 mb-2">Generated Link:</p>
                 <p className="text-sm text-slate-600 break-all">{generatedLink}</p>
               </div>
-              
+
               <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
                 <p className="text-sm font-semibold text-slate-700 mb-2">Message Preview:</p>
                 <pre className="text-xs text-slate-600 whitespace-pre-wrap font-sans">{getFullMessage()}</pre>
