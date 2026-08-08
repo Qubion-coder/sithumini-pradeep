@@ -28,8 +28,8 @@ export default function Admin() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 font-sans">
-      <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
+    <div className="min-h-screen bg-slate-50 flex p-6 font-sans">
+      <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md m-auto">
         <h1 className="text-2xl font-bold text-slate-800 mb-6">Link Generator</h1>
 
         <div className="space-y-4">
