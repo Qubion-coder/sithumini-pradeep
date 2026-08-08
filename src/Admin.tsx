@@ -14,7 +14,7 @@ export default function Admin() {
   };
 
   const getFullMessage = () => {
-    return `ආදරණීය ${prefix} ${name} ❤️\n\nඅපේ මඟුල් ගෙදරට ඇවිත්, අපේ සතුටට එක්වෙන්න ආදරයෙන් ආරාධනා! 💍✨\n\n💌 අපේ ආරාධනා පත්‍රය මෙතැනින් බලන්න:\n${generatedLink}\n\n❤️ චමිත් සහ මනීෂා`;
+    return `ආදරණීය ${prefix} ${name} ❤️\n\nඅපේ මගුල් ගෙදර ඇවිත් යන්න ඔයත් එන්න... 💍✨\n\n💌 අපේ ආරාධනා පත්‍රය මෙතැනින් බලන්න:\n${generatedLink}\n\n❤️ චමිත් සහ මනීෂා`;
   };
 
   const handleCopyLink = () => {
