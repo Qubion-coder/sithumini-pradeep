@@ -2,32 +2,32 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, MapPin, Calendar, Clock, ChevronDown, Phone } from "lucide-react";
 
-const INVITATION = {
+export const INVITATION = {
   couple: {
-    bride: "Maneesha",
-    groom: "Chamith",
-    brideFull: "Maneesha",
-    groomFull: "Chamith",
+    bride: "Sithumini",
+    groom: "Pradeep",
+    brideFull: "Sithumini",
+    groomFull: "Pradeep",
   },
   date: {
-    displayNumeric: "10 . 09 . 2026",
-    displayLong: "Thursday, 10th September 2026",
-    countdownTarget: "2026-09-10T09:30:00+05:30",
+    displayNumeric: "30 . 08 . 2026",
+    displayLong: "Sunday, 30th August 2026",
+    countdownTarget: "2026-08-30T09:00:00+05:30",
   },
   time: {
-    start: "9.30 AM",
-    poruwa: "10.00 AM",
+    start: "9.00 AM",
+    poruwa: "9.25 AM",
     register: "",
     end: "4.00 PM",
   },
   venue: {
-    name: "The Grand Amalya",
-    city: "Homagama",
-    mapQuery: "The Grand Amalya Homagama",
-    googleMapsLink: "https://maps.app.goo.gl/rDJvcdYpYkZ7QGmt8",
-    image: "https://z-p3-scontent.fcmb9-1.fna.fbcdn.net/v/t39.30808-6/471478810_122139497360367715_5021358253911397797_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=UNl5RWbbfOAQ7kNvwHRhFCQ&_nc_oc=AdrjvMPvDyqanMdQtcvfytsp0MoXDy6CiQE2YI5vdMKZerrYQTszix1CYBK8VLx-_iE&_nc_zt=23&_nc_ht=z-p3-scontent.fcmb9-1.fna&_nc_gid=arYke5YjiPZBmdXkxO0KGg&_nc_ss=7b289&oh=00_AQG-_53R-Z3mBoeWx6T169u2H6D2kUr2K4RBNI0CZ_tUVQ&oe=6A7BB9F1",
+    name: "Peradeniya Rest House",
+    city: "Peradeniya",
+    mapQuery: "Peradeniya Rest House",
+    googleMapsLink: "https://maps.app.goo.gl/CBomucLa76J1U9XE7",
+    image: "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWl7Cb5Qiwp5xu90laywqEp1zsUxPDgcUM4AqBfmvtEnEKKuXh69Cv9RKxRxKu8DKLHtDOUmqF5i6A2YcWZre-MlgbJDw3-eKMFK4TBmJp5ocHcZdvWidbqEpx6jKVjXnxfgT9xs=w408-h306-k-no",
   },
-  rsvpContacts: ["Maneesha", "Chamith"],
+  rsvpContacts: ["Sithumini", "Pradeep"],
   contactNumbers: {
     bride: "0778839615",
     groom: "0716975778"
@@ -36,7 +36,7 @@ const INVITATION = {
 
 const backgroundMusic = "/Ed%20Sheeran%20-%20Perfect%20(1).mp3";
 const googleScriptUrl =
-  "https://script.google.com/macros/s/AKfycbxDRagV8q86UhnVkKY9FKKyJIYtxtlmZOjdrviRAf1QIQIub9e-OqZ9O9eMRdItzXRNSQ/exec";
+  "https://script.google.com/macros/s/AKfycbzTksTtRW-CqvCYrIShKfeqKusRPqKeWQMw8qP8zg5-Fbp1pavcO2CjTDfYSybsnp8O/exec";
 
 const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" ", "%20")}`;
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;
@@ -311,6 +311,7 @@ export default function WeddingInvitation() {
   const searchParams = new URLSearchParams(window.location.search);
   const guestPrefix = searchParams.get('prefix');
   const guestName = searchParams.get('name');
+  const inviteType = searchParams.get('inviteType') || 'family';
 
   const [hasStarted, setHasStarted] = useState(false);
   const [isOpened, setIsOpened] = useState(false);
@@ -630,15 +631,7 @@ export default function WeddingInvitation() {
                   transition={{ delay: 0.15, duration: 0.8 }}
                   className="mt-10"
                 >
-                  {guestName && (
-                    <div className="mb-8 flex flex-col items-center">
-                      <p className="text-3xl md:text-4xl text-[#aa8372] font-bold mb-2" style={{ fontFamily: "'Great Vibes', 'Noto Sans Sinhala', cursive" }}>{guestPrefix} {guestName}</p>
-                      <p className="text-base md:text-lg text-slate-700 tracking-widest font-semibold">
-                        We cordially invite you<br/>
-                        <span className="text-[0.9em] mt-1 block" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", textTransform: 'none' }}>ආදරයෙන් ආරාධනා කරමු</span>
-                      </p>
-                    </div>
-                  )}
+
                   <h1 className="text-5xl sm:text-6xl md:text-8xl text-slate-800 italic leading-none drop-shadow-[0_0_15px_rgba(255,255,255,0.9)] font-cinzel-decorative">
                     {INVITATION.couple.bride}
                   </h1>
@@ -715,42 +708,44 @@ export default function WeddingInvitation() {
                     <div className="h-px w-8 bg-[#aa8372]" />
                   </div>
 
-                  <div className="text-slate-800 space-y-6 max-w-3xl mx-auto leading-relaxed text-base md:text-lg">
-                    <p className="text-slate-700 font-content">
-                      Daughter of Mr. M.D. Sunil Kulasena<br />
-                      <span className="text-[0.9em]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>එම්.ඩී. සුනිල් කුලසේන මහතාගේ දියණිය වූ,</span>
+                  <div className="text-slate-800 space-y-6 max-w-3xl mx-auto leading-relaxed text-base md:text-lg" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
+
+
+                    <p className="text-slate-700 leading-loose">
+                      එම්. එස්. කීර්තිරත්න මහතාගේ සහ<br />
+                      එම මැතිණියගේ ආදරණීය<br />
+                      දියණිය
                     </p>
-                    <h3 className="text-3xl md:text-4xl font-bold text-[#aa8372] my-2">
-                      {INVITATION.couple.bride},
+                    <h3 className="text-4xl md:text-5xl font-bold text-[#aa8372] my-3 font-sinhala-decorative">
+                      සිතුමිණි
                     </h3>
 
-                    <p className="text-slate-700 font-content">
-                      Son of Mr. H.V. Rathnasiri<br />
-                      <span className="text-[0.9em]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>එච්.වී. රත්නසිරි මහතාගේ පුත්‍රයා වූ,</span>
+                    <p className="text-slate-700 leading-loose mt-8">
+                      ටී. ජී. මුණසිංහ මහතාගේ සහ<br />
+                      එම මැතිණියගේ ආදරණීය<br />
+                      පුතු
                     </p>
-                    <h3 className="text-3xl md:text-4xl font-bold text-[#aa8372] my-2">
-                      {INVITATION.couple.groom}
+                    <h3 className="text-4xl md:text-5xl font-bold text-[#aa8372] my-3 font-sinhala-decorative">
+                      ප්‍රදීප්
                     </h3>
 
-                    <p className="text-slate-700 max-w-2xl mx-auto pt-2 font-content text-lg">
-                      Together with their families, joyfully invite you to share in their happiness as they unite in marriage.<br />
-                      <span className="text-[0.9em] mt-2 block" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>අපගේ විවාහ මංගල්‍යය වෙනුවෙන් පවත්වන උත්සවයට සහභාගී වන ලෙස ඔබ සැමට ආදරයෙන් ආරාධනා කරමු.</span>
+                    <p className="text-slate-700 max-w-2xl mx-auto pt-4 text-lg">
+                      සමග අතිනත ගැනීමේ ප්‍රීතිය නිමිත්තෙන්
                     </p>
 
-                    <div className="py-6 my-4 border-t border-b border-[#ccbbb3]/50 space-y-3 font-semibold text-slate-900 font-content text-lg">
-                      <p>On {INVITATION.date.displayLong},</p>
-                      <p>At {INVITATION.venue.name}, {INVITATION.venue.city}</p>
-                      <p></p>
-                      <p className="text-xl md:text-2xl font-bold">
-                        We respectfully invite you to join us.<br />
-                        <span className="text-[0.8em] block mt-2" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>මෙම අවස්ථාවට සහභාගී වන මෙන් ගෞරවයෙන් ආරාධනා කරමු.</span>
-                      </p>
-                    </div>
 
 
-                    <p className="text-slate-900 font-bold text-xl md:text-2xl mt-6 font-content">
-                      Your presence is a great blessing to us!<br />
-                      <span className="text-[0.8em] block mt-2" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>ඔබගේ පැමිණීම අපට මහත් ආශිර්වාදයකි!</span>
+                    <p className="text-slate-900 font-bold text-xl md:text-2xl mt-4 leading-relaxed">
+                      {guestName && (
+                        <span className="text-theme-500 block text-2xl md:text-3xl mb-1 mt-2" style={{ fontFamily: "'Great Vibes', 'Noto Sans Sinhala', cursive" }}>
+                          {guestPrefix} {guestName},
+                        </span>
+                      )}
+                      {inviteType === 'single' && "ඔබට"}
+                      {inviteType === 'couple' && "ඔබ දෙපලට"}
+                      {inviteType === 'family' && "ඔබ සැමට"}
+                      <br />
+                      සෙනෙහෙ සිතින් ආරාධනා කරමු.
                     </p>
                   </div>
                 </motion.div>
@@ -854,18 +849,7 @@ export default function WeddingInvitation() {
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-4">
-                        <div className="w-10 h-10 rounded-full border border-[#aa8372]/20 flex items-center justify-center shrink-0">
-                          <Phone className="w-4 h-4 text-[#aa8372]" />
-                        </div>
-                        <div>
-                          <div className="text-[13px] tracking-wider font-bold text-[#aa8372] mb-2">Contact / <span style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>විමසීම්</span></div>
-                          <div className="text-base md:text-lg text-slate-900 font-bold space-y-1">
-                            <p>{INVITATION.couple.bride} : {INVITATION.contactNumbers.bride}</p>
-                            <p>{INVITATION.couple.groom} : {INVITATION.contactNumbers.groom}</p>
-                          </div>
-                        </div>
-                      </div>
+
                     </div>
                   </motion.div>
                 </div>
@@ -1205,6 +1189,9 @@ export default function WeddingInvitation() {
 
                   <p className="text-sm md:text-base tracking-widest text-slate-500 font-bold pt-12">
                     © 2026 {INVITATION.couple.bride} & {INVITATION.couple.groom}
+                  </p>
+                  <p className="text-slate-500 text-xs mt-2 font-sans tracking-wider">
+                    Want a beautiful wedding website like this? Create yours with <a target="_blank" rel="noreferrer" className="text-theme-500 hover:text-theme-600 underline font-bold" href="https://wa.me/94707819074">invitemint</a>
                   </p>
                 </motion.div>
               </div>

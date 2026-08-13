@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { INVITATION } from './App';
 
 export default function Admin() {
   const [prefix, setPrefix] = useState('Mr.');
   const [name, setName] = useState('');
+  const [inviteType, setInviteType] = useState('family');
   const [generatedLink, setGeneratedLink] = useState('');
 
   const handleGenerate = () => {
@@ -10,11 +12,12 @@ export default function Admin() {
     const url = new URL(window.location.origin);
     url.searchParams.set('prefix', prefix);
     url.searchParams.set('name', name);
+    url.searchParams.set('inviteType', inviteType);
     setGeneratedLink(url.toString());
   };
 
   const getFullMessage = () => {
-    return `ආදරණීය ${prefix} ${name} ❤️\n\nඅපේ මගුල් ගෙදර ඇවිත් යන්න ඔයත් එන්න... 💍✨\n\n💌 අපේ ආරාධනා පත්‍රය මෙතැනින් බලන්න:\n${generatedLink}\n\n❤️ චමිත් සහ මනීෂා`;
+    return `ආදරණීය ${prefix} ${name} ❤️\n\nඅපේ මගුල් ගෙදර ඇවිත් යන්න ඔයත් එන්න... 💍✨\n\n💌 අපේ ආරාධනා පත්‍රය මෙතැනින් බලන්න:\n${generatedLink}\n\n❤️ ${INVITATION.couple.groom} සහ ${INVITATION.couple.bride}`;
   };
 
   const handleCopyLink = () => {
@@ -38,7 +41,7 @@ export default function Admin() {
             <select
               value={prefix}
               onChange={(e) => setPrefix(e.target.value)}
-              className="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-[#8c244c] focus:border-[#8c244c] outline-none"
+              className="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-theme-500 focus:border-theme-500 outline-none"
             >
               <option value="Mr.">Mr.</option>
               <option value="Mrs.">Mrs.</option>
@@ -56,13 +59,26 @@ export default function Admin() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Sanjaya"
-              className="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-[#8c244c] focus:border-[#8c244c] outline-none"
+              className="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-theme-500 focus:border-theme-500 outline-none"
             />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Invite Type</label>
+            <select
+              value={inviteType}
+              onChange={(e) => setInviteType(e.target.value)}
+              className="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-theme-500 focus:border-theme-500 outline-none"
+            >
+              <option value="single">Single (ඔබට)</option>
+              <option value="couple">Couple (ඔබ දෙපලට)</option>
+              <option value="family">Family (ඔබ සැමට)</option>
+            </select>
           </div>
 
           <button
             onClick={handleGenerate}
-            className="w-full bg-[#8c244c] text-white font-bold py-3 rounded-lg mt-2 hover:bg-[#c44576] transition-colors"
+            className="w-full bg-theme-500 text-white font-bold py-3 rounded-lg mt-2 hover:bg-theme-600 transition-colors"
           >
             Generate Link
           </button>
@@ -88,7 +104,7 @@ export default function Admin() {
                 </button>
                 <button
                   onClick={handleCopyMessage}
-                  className="flex-1 bg-[#8c244c] text-white font-medium py-2 rounded-lg hover:bg-[#c44576] transition-colors text-sm"
+                  className="flex-1 bg-theme-500 text-white font-medium py-2 rounded-lg hover:bg-theme-600 transition-colors text-sm"
                 >
                   Copy Full Message
                 </button>

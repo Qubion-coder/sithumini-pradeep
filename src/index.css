@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Great+Vibes&family=Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Playball&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Great+Vibes&family=Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Playball&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -11,6 +11,7 @@
   --font-montserrat: "Montserrat", sans-serif;
   --font-playball: "Playball", cursive;
   --font-sinhala: "Abhaya Libre";
+  --font-noto-sinhala: "Noto Sans Sinhala", sans-serif;
 
   --color-sage: #c3a3a6;
   /* Muted Mauve */
@@ -41,7 +42,7 @@ body,
 input,
 textarea,
 button {
-  font-family: "Cormorant Garamond", "Montserrat", Arial, sans-serif !important;
+  font-family: "Cormorant Garamond", "Montserrat", "Noto Sans Sinhala", Arial, sans-serif !important;
 }
 
 html,
@@ -67,6 +68,10 @@ body {
 
 .font-cinzel-decorative {
   font-family: "Marcellus", serif !important;
+}
+
+.font-sinhala-decorative {
+  font-family: "Abhaya Libre", serif !important;
 }
 
 .font-topic {
